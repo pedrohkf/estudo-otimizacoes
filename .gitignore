@@ -1,0 +1,12 @@
+build/
+# fotos geradas a partir dos modelos
+*.atlas
+*.atlas.tmp
+# modelos que a licença não deixa claro se podem ser redistribuídos (veja modelos/CREDITOS.md)
+modelos/cadeira/
+modelos/floresta/pinheiro.glb
+modelos/floresta/olmo.glb
+modelos/floresta/pedra.glb
+modelos/floresta/flores.glb
+# 53 MB, só usada na vitrine
+modelos/floresta/montanha.glb
