@@ -27,6 +27,12 @@ cmake --build build            # a primeira leva alguns minutos, por causa da Jo
 ./build/impostor_demo --cena cadeiras  # o teste original
 ```
 
+Testes, sem abrir janela:
+
+```sh
+ctest --test-dir build --output-on-failure
+```
+
 Para ver outro modelo no teste das cadeiras, passe o caminho de um `.glb`. Os autores dos modelos estão em
 [modelos/CREDITOS.md](modelos/CREDITOS.md).
 
@@ -70,4 +76,4 @@ Para ver outro modelo no teste das cadeiras, passe o caminho de um `.glb`. Os au
 | `--refazer-atlas` | tira as fotos de novo e salva por cima |
 | `--atlas-bruto` | usa o atlas sem compressão, para comparar |
 | `--medir` | compara os modos e mostra as tabelas (com `--cena cadeiras` ou `floresta`) |
-| `--testar-fisica` | simula o personagem sem abrir janela e confere o resultado |
+| `--ajuda` | lista todas as opções |

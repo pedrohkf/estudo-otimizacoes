@@ -19,7 +19,7 @@ flat out float vMistura;
 flat out float vDistancia;
 flat out vec2 vGiro;       // cosseno e seno
 
-// Iguais às funções de atlas.hpp.
+// Iguais às funções de mapa_octaedrico.hpp.
 vec3 direcaoDoQuadrado(vec2 e) {
     vec2 p = vec2(e.x + e.y, e.x - e.y) * 0.5;
     return normalize(vec3(p.x, 1.0 - abs(p.x) - abs(p.y), p.y));

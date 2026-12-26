@@ -41,7 +41,7 @@ void main() {
         vec3 seco = mix(vec3(0.050, 0.034, 0.018), vec3(0.105, 0.066, 0.030), miudo) * (0.7 + 0.6 * media);
         vec3 musgo = mix(vec3(0.028, 0.050, 0.012), vec3(0.070, 0.100, 0.026), media) * (0.7 + 0.6 * miudo);
         vec3 mata = mix(seco, musgo, smoothstep(0.38, 0.62, manchas * 0.7 + media * 0.3));
-        // A trilha: terra batida, com a beirada irregular. Mesma curva de cenarios.hpp.
+        // A trilha: terra batida, com a beirada irregular. Mesma curva de cenarios.cpp.
         float z = vMundo.z;
         float ate = z > 12.0 ? length(vMundo.xz - vec2(0.0, 12.0)) : abs(vMundo.x - 7.0 * sin((z - 3.0) * 0.055) * min(1.0, (3.0 - z) / 25.0));
         vec3 batida = vec3(0.115, 0.080, 0.048) * (0.65 + 0.7 * miudo);

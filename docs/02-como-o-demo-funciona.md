@@ -11,7 +11,7 @@ O atlas fica comprimido também na memória, porque a GPU lê esses formatos dir
 profundidade, e BC5 para rugosidade e metal. Em placas sem BC7, ele é gerado sem compressão a cada abertura.
 
 O atlas é refeito sozinho quando o `.glb` ou os shaders das fotos mudam, ou quando o arquivo está cortado.
-Ao mudar a geração em `atlas.hpp` ou a compressão, aumente `versao` em `arquivo_atlas.hpp`. Para forçar, use `--refazer-atlas`.
+Ao mudar a geração em `fotografo.cpp` ou a compressão, aumente `versao` em `src/impostor/arquivo_atlas.hpp`. Para forçar, use `--refazer-atlas`.
 
 ## A cada quadro
 
@@ -53,7 +53,7 @@ Estilo atual, a partir das referências de mata fechada com névoa:
 - **Chão:** folhas secas, musgo e a trilha de terra, tudo calculado em `shaders/terreno.frag`.
 - **Fora deste cenário:** olmo, arco e montanhas. Continuam na `--cena vitrine`.
 
-- `src/cenarios.hpp` diz quais modelos entram, com que cor, tamanho e distância, e onde cada um fica. A
+- `src/mundo/cenarios.cpp` diz quais modelos entram, com que cor, tamanho e distância, e onde cada um fica. A
   distribuição é sorteada, mas sempre igual.
 - **Longe:** árvores, pedras e arcos viram impostor. Capim, flores e gravetos somem aos poucos, porque são pequenos.
 - **Peças juntas:** o olmo veio em 552 pedaços e virou 3 chamadas de desenho, uma por material.
@@ -73,27 +73,29 @@ Estilo atual, a partir das referências de mata fechada com névoa:
 
 ## Arquivos
 
-| Arquivo | Função |
-|---|---|
-| `src/main.cpp` | janela, teclado, mouse, medição e laço principal |
-| `src/cena.hpp` | posições, descarte, escolha entre 3D e impostor, desenho |
-| `src/modelo.hpp` | leitura do `.glb` e envio para a GPU |
-| `src/atlas.hpp` | geração das fotos, leitura e gravação do atlas |
-| `src/arquivo_atlas.hpp` | formato do arquivo `.atlas` |
-| `src/compressao.hpp` | compressão BC7 e BC5 |
-| `src/suavizacao.hpp` | MSAA e FXAA |
-| `src/cenarios.hpp` | o que existe em cada cenário e onde fica |
-| `src/especie.hpp` | um modelo, as suas fotos e todas as cópias |
-| `src/terreno.hpp` | relevo do vale |
-| `src/fisica.hpp`, `.cpp` | mundo da física, personagem e testes |
-| `src/jogador.hpp` | controle do personagem e câmera que o segue |
-| `src/malhas.hpp` | malhas do terreno e do boneco |
-| `src/camera.hpp` | matemática da câmera (bom ponto de partida para estudar) |
-| `src/painel.hpp`, `src/janela_atlas.hpp` | interface |
-| `src/medidor.hpp` | tempo de GPU |
-| `shaders/iluminacao.glsl` | luz, compartilhada pelo 3D e pelo impostor |
-| `shaders/impostor.vert`, `.frag` | o impostor |
-| `shaders/atlas_gravar.frag` | o que cada foto grava |
+O código é separado por responsabilidade. Cada pasta só pode usar as que estão **acima** dela na tabela:
+
+| Pasta | Função | Comece por |
+|---|---|---|
+| `src/graficos/` | OpenGL básico: shaders, texturas, malhas, leitura do `.glb`, instancing, MSAA e FXAA, tempo de GPU | `camera.hpp`, `modelo.hpp` |
+| `src/visibilidade/` | o que desenhar e com que detalhe: descarte e LOD. Só contas, sem OpenGL | `selecao.hpp` |
+| `src/impostor/` | tirar as fotos, comprimir, salvar e ler o atlas | `atlas.hpp` |
+| `src/mundo/` | terreno, modelos, cópias e cenários | `cenarios.cpp`, `cena.hpp` |
+| `src/renderizacao/` | a ordem de desenho de um quadro e os ajustes de imagem | `renderizador.cpp` |
+| `src/jogo/` | física, personagem e colisões | `jogador.hpp` |
+| `src/interface/` | painéis e janela do atlas | `painel.cpp` |
+| `src/medicao/` | as tabelas de `--medir` e `--etapas` | `benchmarks.cpp` |
+| `src/app/` | janela, teclado, linha de comando e laço principal | `sessao.cpp` |
+| `testes/` | física e visibilidade, sem abrir janela | |
+
+Nos shaders, `iluminacao.glsl` é compartilhada pelo 3D e pelo impostor, `impostor.vert` e `.frag` desenham o
+impostor, e `atlas_gravar.frag` diz o que cada foto grava.
+
+### Regras do código
+
+- **Recursos da GPU** têm dono (`src/graficos/recurso_gl.hpp`) e são apagados sozinhos.
+- **Decidir é separado de desenhar:** o que é só conta não usa OpenGL, para poder ser testado.
+- **Formato:** `clang-format -i` nos arquivos mudados, com as regras de `.clang-format`.
 
 ## Decisões
 

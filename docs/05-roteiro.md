@@ -62,5 +62,5 @@ personagem `.glb` com animação de caminhada.
 5. Nanite (Unreal), que ataca o mesmo problema com geometria
 6. Gaussian splatting, que reconstrói cenas a partir de fotos
 
-No código, uma boa ordem é `src/camera.hpp`, `shaders/iluminacao.glsl`, `src/modelo.hpp`, `src/atlas.hpp` e
+No código, uma boa ordem é `src/graficos/camera.hpp`, `shaders/iluminacao.glsl`, `src/graficos/modelo.cpp`, `src/impostor/atlas.cpp` e
 `shaders/impostor.frag`.
